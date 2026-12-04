@@ -2,6 +2,10 @@
 
 Running log for [weirdnet-streaming](https://github.com/WeirdBrains/weirdnet-streaming), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-04 - Released 0.1.0
+
+Tag v0.1.0, published on crates.io after green CI on 85e3ea6 (ubuntu, macos, windows). weirdnet-audio-stream 0.3.2 re-exports it, weirdnet-audio-record 0.3.0 uses it, and the four SongNotes apps are next.
+
 ## 2026-12-04 - Created from weirdnet-audio-stream and the SongNotes apps
 
 **What changed:** one crate for SongNotes streaming. It starts from `weirdnet-audio-stream` 0.3.1 (modules, tests, example and release tooling unchanged apart from the name) and takes in what the apps had built on top of it: the follow-transport protocol (drummachine-live `follow`, now `transport`), the stage metadata and loop grid, the aligner, the audio-thread bus, listen-along and record-along, the manual-clock sink, and the `PeerTable` the controller and the monitor each had a copy of. `weirdnet-audio-stream` 0.4.0 is a deprecation shim that re-exports this crate.
