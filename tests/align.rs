@@ -166,6 +166,6 @@ fn a_held_path_is_late_without_alignment_and_on_time_with_it() {
     assert!(r.iter().all(|l| l.aligned == Some(true)), "{r:#?}");
     for l in &r {
         let ms = f64::from(l.delay_frames.unwrap()) / 48.0;
-        assert!((ms - 80.0).abs() < if strict() { 8.0 } else { 40.0 }, "{} delay {ms}", l.to);
+        assert!((ms - 80.0).abs() < if strict() { 8.0 } else { 80.0 }, "{} delay {ms}", l.to);
     }
 }

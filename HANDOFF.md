@@ -4,7 +4,7 @@ Running log for [weirdnet-streaming](https://github.com/WeirdBrains/weirdnet-str
 
 ## 2026-12-04 - Released 0.1.0
 
-Tag v0.1.0, published on crates.io after green CI on 85e3ea6 (ubuntu, macos, windows). weirdnet-audio-stream 0.3.2 re-exports it, weirdnet-audio-record 0.3.0 uses it, and the four SongNotes apps are next.
+Tag v0.1.0, published on crates.io after green CI on 005587d and c0706ee (ubuntu, macos, windows). The prep commit 85e3ea6 failed once on macOS: the real-time alignment test measured a 140 ms delay against 80 ms on a loaded runner, so its non-strict bound is now 80 ms. weirdnet-audio-stream 0.3.2 re-exports it, weirdnet-audio-record 0.3.0 uses it, and the four SongNotes apps are next.
 
 ## 2026-12-04 - Created from weirdnet-audio-stream and the SongNotes apps
 
