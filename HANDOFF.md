@@ -1,0 +1,11 @@
+# Handoff
+
+Running log for [weirdnet-streaming](https://github.com/WeirdBrains/weirdnet-streaming), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
+
+## 2026-12-04 - Created from weirdnet-audio-stream and the SongNotes apps
+
+**What changed:** one crate for SongNotes streaming. It starts from `weirdnet-audio-stream` 0.3.1 (modules, tests, example and release tooling unchanged apart from the name) and takes in what the apps had built on top of it: the follow-transport protocol (drummachine-live `follow`, now `transport`), the stage metadata and loop grid, the aligner, the audio-thread bus, listen-along and record-along, the manual-clock sink, and the `PeerTable` the controller and the monitor each had a copy of. `weirdnet-audio-stream` 0.4.0 is a deprecation shim that re-exports this crate.
+
+**Decisions:** a shim rather than a plain re-export or a yank, so every existing dependent keeps building and sees the same types as the new crate; the moved modules keep their app-side names so the apps change only their imports. App-specific glue (the drum machine's engine hookup, the controller's and monitor's service names) stays in the apps.
+
+**Checks:** fmt, clippy `-D warnings` with all features, `cargo test --all-features` (the audio-stream tests, the transport simulator tests, and new integration tests for transport, stage and the peer table), `cargo doc` with warnings denied, `cargo run --example transport`.

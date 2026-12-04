@@ -1,0 +1,57 @@
+[package]
+name = "weirdnet-streaming"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Streaming for Weirdnet: live and recorded audio streams over weirdnet-net with per-listener queues, clocks and remote routing, a follow-transport protocol (start, stop, locate, tempo, beacon), and loop-positioned streams with alignment for record-along."
+authors = ["Weird Brains LLC"]
+license = "BSD-3-Clause"
+repository = "https://github.com/WeirdBrains/weirdnet-streaming"
+documentation = "https://docs.rs/weirdnet-streaming"
+readme = "README.md"
+keywords = ["audio", "streaming", "p2p", "transport", "weirdnet"]
+categories = ["multimedia::audio", "network-programming"]
+include = ["src/**", "examples/**", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+
+[dependencies]
+weirdnet-net = "0.8.2"
+futures = "0.3"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+rtrb = "0.3"
+weirdnet-audio-route = { version = "0.1", optional = true }
+weirdnet-audio-engine = { version = "0.5", optional = true }
+weirdnet-dsp = { version = "0.3", optional = true }
+
+[features]
+default = []
+# A remote executor for weirdnet-audio-route graphs over a weirdnet-audio-engine router (`remote`).
+route = ["dep:weirdnet-audio-route", "dep:weirdnet-audio-engine", "dep:weirdnet-dsp"]
+
+[dev-dependencies]
+weirdnet-audio-route = "0.1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+
+[[test]]
+name = "remote"
+required-features = ["route"]
+
+[[test]]
+name = "align"
+required-features = ["route"]
+
+[package.metadata.docs.rs]
+features = ["route"]
+
+[[test]]
+name = "peer_table"
+required-features = ["route"]
