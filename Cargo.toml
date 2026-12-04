@@ -1,6 +1,6 @@
 [package]
 name = "weirdnet-streaming"
-version = "0.1.0"
+version = "0.0.0"
 edition = "2024"
 rust-version = "1.99"
 description = "Streaming for Weirdnet: live and recorded audio streams over weirdnet-net with per-listener queues, clocks and remote routing, a follow-transport protocol (start, stop, locate, tempo, beacon), and loop-positioned streams with alignment for record-along."
