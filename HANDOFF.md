@@ -2,6 +2,13 @@
 
 Running log for [weirdnet-streaming](https://github.com/WeirdBrains/weirdnet-streaming), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-14 - v0.2.0 released
+
+- What changed: released v0.2.0 with the release tool from [967c1f4](https://github.com/WeirdBrains/weirdnet-streaming/commit/967c1f47ddccd2f61d8ca487d415e7e8f2671a83): release commit [547355e](https://github.com/WeirdBrains/weirdnet-streaming/commit/547355ee8fb2ad7580fb02fb98269df3c65e741a), tag [v0.2.0](https://github.com/WeirdBrains/weirdnet-streaming/releases/tag/v0.2.0), on [crates.io](https://crates.io/crates/weirdnet-streaming/0.2.0) and [docs.rs](https://docs.rs/weirdnet-streaming/0.2.0).
+- Checks run: the release tool checks before the commit; CI on the release commit passed (CI run 49357362204).
+- Not tested: live networks and devices.
+- What's left and next: nothing for this release; the Weirdnet site lists v0.2.0.
+
 ## 2026-12-14 - weirdnet-net 0.9 (release 0.2.0)
 
 - What changed: weirdnet-net requirement 0.8.2 → 0.9.0; no code changes were needed. Commit: the one that adds this entry.
