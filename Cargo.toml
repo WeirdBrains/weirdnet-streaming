@@ -21,7 +21,7 @@ dbg_macro = "deny"
 todo = "deny"
 
 [dependencies]
-weirdnet-net = "0.8.2"
+weirdnet-net = "0.9.0"
 futures = "0.3"
 tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
 serde = { version = "1", features = ["derive"] }

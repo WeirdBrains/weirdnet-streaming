@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Moves to weirdnet-net 0.9 (from 0.8). The weirdnet-net types in this crate's API are the 0.9 ones, so code that also depends on weirdnet-net needs 0.9 as well.
+
 ## [0.1.0] - 2026-12-04
 
 - First release, the one home for SongNotes streaming. It takes over `weirdnet-audio-stream` 0.3.1 whole (publisher, hub, recorded sources, `net`, `clock`, and `remote` under feature `route`; `weirdnet-audio-stream` 0.4.0 re-exports this crate).
