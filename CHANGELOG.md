@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
 - Moves to weirdnet-net 0.9 (from 0.8). The weirdnet-net types in this crate's API are the 0.9 ones, so code that also depends on weirdnet-net needs 0.9 as well.
 
 ## [0.1.0] - 2026-12-04
